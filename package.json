@@ -1,0 +1,62 @@
+{
+  "name": "md-preview-editor",
+  "displayName": "Memo Markdown Preview Editor",
+  "description": "Open Markdown files as an editable preview editor.",
+  "version": "0.0.12",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:memoMarkdown.previewEditor"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "memoMarkdown.openAsPreviewEditor",
+        "title": "Memo Markdown: Open as Editable Preview"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "memoMarkdown.previewEditor",
+        "displayName": "Editable Markdown Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Memo Markdown Preview Editor",
+      "properties": {
+        "memoMarkdown.autoSaveDelay": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "description": "Delay in milliseconds before syncing preview edits back to Markdown."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "2.15.0",
+    "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "cheerio": "1.0.0-rc.12"
+  }
+}
